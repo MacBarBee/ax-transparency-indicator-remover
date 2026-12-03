@@ -1,8 +1,27 @@
+**English** | [简体中文](README.zh-CN.md)
+
 # AX Transparency Indicator Remover
 
 A collection of version-specific workarounds for hiding the macOS AX transparency indicator, labeled **System & App Protection Override**.[^reddit-beta3]
 
-This repository currently provides manual instructions. Additional methods can be documented as macOS changes.
+Follow the instructions yourself or ask your AI agent to apply the matching method. This repository currently documents commands rather than providing an installer. Additional methods can be documented as macOS changes.
+
+## Apply with an AI agent
+
+Give your agent this README and the following request:
+
+> Apply the compatible workaround from this README to hide the AX transparency indicator on my Mac. Check my macOS version and build, save the original settings for rollback, apply the documented changes, and verify what you can. Tell me when a restart is needed.
+
+### Instructions for the agent
+
+These instructions are for an agent operating on the user's Mac. Reading or summarizing this file alone is not a request to change settings.
+
+1. **Check compatibility.** Read the local macOS version and build with `sw_vers`. The only documented method currently targets macOS 27.3 Beta 3; the source reports build `26C5056a`. If the local version or build does not match, report that compatibility is unverified and do not automatically apply this method.
+2. **Use the user's authorization.** When the user asks you to apply the workaround, carry out the compatible steps without requesting confirmation for each command. Run them as the affected logged-in user, without `sudo`.
+3. **Save the original state.** Before writing, record whether each preference below exists and its original value. For `AppAuthorizationRecords`, preserve the `com.apple.accessibility.AXVisualSupportAgent` entry and leave other entries unchanged. Save the record to a local file and tell the user its path. Do not proceed with writes if the original state cannot be recorded reliably.
+4. **Apply the documented method.** Follow the numbered steps below, including their restart boundaries. Do not disable SIP, change app permissions, or substitute an undocumented workaround. If a restart is required to continue, explain the next step and resume after the user restarts; do not restart the Mac or quit apps without the user's request.
+5. **Verify and report accurately.** Read back the changed preferences. Distinguish saved settings from a visually verified result: successful commands alone do not prove the indicator has disappeared. Report any errors and remaining restart or visual checks; do not claim completion while a required step is pending.
+6. **Support rollback.** When asked to undo your changes, restore the recorded values and remove only entries that were originally absent, preserving unrelated settings. The “Restore the indicator” commands below are a general visibility reset, not necessarily an exact restoration of the user's previous state.
 
 ## What the indicator looks like
 
@@ -71,6 +90,8 @@ Keep each workaround in its own version-specific section and add it to the table
 - A link to the original source and credit to its author.
 
 If a macOS update breaks a method, record that limitation alongside it so readers can distinguish historical instructions from verified options.
+
+Keep the English and [Simplified Chinese](README.zh-CN.md) READMEs synchronized, including commands, compatibility information, agent instructions, and source attribution.
 
 ## Sources and credits
 
